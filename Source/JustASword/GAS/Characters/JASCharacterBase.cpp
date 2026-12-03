@@ -128,6 +128,9 @@ void AJASCharacterBase::SendAbilitiesChangedEvent()
 	EventData.Target = this;
 
 	UAbilitySystemBlueprintLibrary::SendGameplayEventToActor(this, EventData.EventTag, EventData);
+}
 
-
+void AJASCharacterBase::ServerSendGameplayEventToSelf_Implementation(FGameplayEventData EventData)
+{
+	UAbilitySystemBlueprintLibrary::SendGameplayEventToActor(this, EventData.EventTag, EventData);
 }
