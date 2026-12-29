@@ -20,6 +20,12 @@ public:
 	bool ShouldShowInAbilitiesUI = false;
 
 public:
+
+	UJASGamplayAbility();
+
 	UFUNCTION(BlueprintCallable, Category = "Ability System")
 	void GetCooldownAndBaseCooldown(FGameplayAbilitySpecHandle Handle, const UAbilitySystemComponent* AbilitySystem, float& TimeRemaining, float& CooldownDuration) const;
+
+	UFUNCTION(BlueprintCallable, Category = "Ability System")
+	FGameplayTagContainer GetActivationOwnedTags() const;
 };
